@@ -45,6 +45,28 @@ JSON API(`/api/users`)와 Jinja2 HTML 화면을 **한 파일(`main.py`)** 안에
 | created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP |
 | updated_at | DATETIME | ON UPDATE CURRENT_TIMESTAMP |
 
+## API 테스트 (Swagger UI `/docs`)
+예시 데이터로 실제 서버에 요청한 결과입니다.
+
+### 1. 회원가입 — `POST /api/users` → 201 Created
+응답에 비밀번호가 포함되지 않습니다.
+![회원가입](docs/images/01_signup.png)
+
+### 2. 회원가입 실패 — 휴대폰 형식 오류 → 422
+![회원가입 실패](docs/images/02_signup_422.png)
+
+### 3. 회원 목록 — `GET /api/users` → 200 (최신 가입 순)
+![회원 목록](docs/images/03_list.png)
+
+### 4. 회원 상세 — `GET /api/users/{user_id}` → 200
+![회원 상세](docs/images/04_detail.png)
+
+### 5. 비밀번호 수정 — `PUT /api/users/{user_id}/password` → 200
+![비밀번호 수정](docs/images/05_password.png)
+
+### 6. 회원 탈퇴 — `DELETE /api/users/{user_id}` → 200
+![회원 탈퇴](docs/images/06_withdraw.png)
+
 ## 실행 방법
 ```powershell
 pip install -r requirements.txt
